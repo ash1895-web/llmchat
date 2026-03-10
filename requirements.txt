@@ -1,0 +1,5 @@
+django==5.2.11
+ollama==0.6.1
+djangorestframework==3.16.1
+tzdata==2025.3
+ipdb==0.13.13
