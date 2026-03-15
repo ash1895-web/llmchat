@@ -13,7 +13,7 @@ function App() {
       {
         !userInput &&
         <h1 className="flex items-center justify-center">
-          Hello! How can I help you todayn?
+          Hello! How can I help you today?
         </h1>
       }
       {
