@@ -6,21 +6,21 @@ import MessageRenderer from './components/message-renderer/message-renderer'
 import './App.css'
 
 function App() {
-  const [userInput, setUserInput] = useState('')
+  const [conversation, setConversation] = useState([])
 
   return (
     <div className='grid grid-cols-1 grid-rows-[4fr_1fr] gap-4 p-4 h-screen'>
       {
-        !userInput &&
+        conversation.length === 0 &&
         <h1 className="flex items-center justify-center">
           Hello! How can I help you today?
         </h1>
       }
       {
-        userInput &&
-        <MessageRenderer userInput={userInput} />
+        conversation.length > 0 &&
+        <MessageRenderer conversation={conversation} />
       }
-      <InputBox getUserInput={(input) => setUserInput(input)} />
+      <InputBox getConversation={(conversation) => setConversation(conversation)} />
     </div>
   )
 }

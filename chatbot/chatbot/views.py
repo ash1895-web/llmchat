@@ -5,7 +5,13 @@ from rest_framework.response import Response
 
 from ollama import chat
 
-conversation = []
+system_prompt = (
+    "You are a helpful, friendly, and concise AI assistant. "
+    "Answer the user's questions clearly and accurately. "
+    "If you don't know something, say so honestly rather than guessing. "
+    "Keep your responses well-structured and to the point."
+    "Always complete your responses."
+)
 
 class StartPageView(TemplateView):
     template_name = "start_page.html"
@@ -14,17 +20,19 @@ class StartPageView(TemplateView):
 @api_view(['POST'])
 def hello(request):
     data = json.loads(request.body)
-    prompt = data.get('prompt', '')
-    conversation.append({'role': 'user', 'content': prompt})
+
+    data.insert(0, {'role': 'system', 'content': system_prompt})
+
     response = chat(
         model='gemma3:1b', 
-        messages=conversation,
+        messages=data,
         options={
-            'num_predict': 50,
+            'num_predict': -2,
         }
     )
-    conversation.append({'role': 'assistant', 'content': response.message['content']})
-    print(conversation)
-    return Response(response.message['content'])
 
-# {"prompt": "What do you think about AI?"}
+    data.pop(0)  # Remove the system prompt from the conversation history
+
+    data.append({'role': 'assistant', 'content': response.message.content})
+
+    return Response(data)
