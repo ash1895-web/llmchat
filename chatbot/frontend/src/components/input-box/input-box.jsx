@@ -21,6 +21,10 @@ export default function InputBox(props) {
     }
 
     const handleKeyDown = (e) => {
+        if (isLoading || userInput.trim() === '') {
+            return
+        }
+
         if (e.key === 'Enter' && !e.shiftKey) {
             e.preventDefault()
             getReply()
