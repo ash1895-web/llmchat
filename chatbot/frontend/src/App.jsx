@@ -9,7 +9,7 @@ function App() {
   const [conversation, setConversation] = useState([])
 
   return (
-    <div className='grid grid-cols-1 grid-rows-[4fr_1fr] gap-4 p-4 h-screen'>
+    <div className='grid grid-cols-1 grid-rows-[1fr_auto] gap-4 p-4 h-screen overflow-hidden'>
       {
         conversation.length === 0 &&
         <h1 className="flex items-center justify-center">

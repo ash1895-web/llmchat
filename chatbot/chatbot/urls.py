@@ -17,11 +17,11 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 
-from .views import hello, StartPageView
+from .views import ChatAPIView, StartPageView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('api/chat/', hello),
+    path('api/chat/', ChatAPIView.as_view()),
     path('', StartPageView.as_view()),
     # path('api-auth/', include('rest_framework.urls'))
 ]
