@@ -44,7 +44,7 @@ export default function InputBox(props) {
                     const data = await response.json()
                     updateChatWithAssistantResponse(data);
                 } catch (error) {
-                    console.error("Error fetching reply:", error);
+                    props.raiseError(error.message);
                 } finally {
                     setIsLoading(false)
                 }
